@@ -15,8 +15,8 @@ abstract class Controller
         $this->users = $data['users'];
         $this->registrations = $data['registrations'];
 
-        foreach ($this->conferences as &$conference) {
-            $conference['is_past'] = $conference['date'].' '.$conference['time'] < now()->format('Y-m-d H:i');
+        foreach ($this->conferences as $id => $conference) {
+            $this->conferences[$id]['is_past'] = $conference['date'].' '.$conference['time'] < now()->format('Y-m-d H:i');
         }
     }
 

@@ -6,7 +6,7 @@ return [
         1 => [
             'id' => 1,
             'name' => 'Svetainių kūrimo pagrindai',
-            'description' => 'HTML, CSS ir PHP panaudojimas kuriant paprastą svetainę.',
+            'description' => 'Paprastos svetainės',
             'lecturers' => 'Jonas Jonaitis, Ona Kazlauskienė',
             'date' => now()->addDays(7)->toDateString(),
             'time' => '10:00',
@@ -15,7 +15,7 @@ return [
         2 => [
             'id' => 2,
             'name' => 'Laravel praktika',
-            'description' => 'Maršrutai, valdikliai, Blade rodiniai ir formų duomenų tikrinimas.',
+            'description' => 'Puslapio kūrimas',
             'lecturers' => 'Petras Petraitis',
             'date' => now()->addDays(14)->toDateString(),
             'time' => '14:30',
@@ -24,7 +24,7 @@ return [
         3 => [
             'id' => 3,
             'name' => 'PHP įvadas',
-            'description' => 'Kintamieji, masyvai, ciklai ir funkcijos. Įvykusios konferencijos pavyzdys.',
+            'description' => 'Kodų pavyzdžiai',
             'lecturers' => 'Ona Kazlauskienė',
             'date' => now()->subDays(7)->toDateString(),
             'time' => '09:00',

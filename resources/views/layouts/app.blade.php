@@ -22,7 +22,6 @@
     </div>
 </nav>
 <main class="container py-4">
-    <p class="small text-secondary">{{ __('app.demo_notice') }}</p>
     @if (session('status'))
         <div class="alert alert-success" role="status">{{ session('status') }}</div>
     @endif

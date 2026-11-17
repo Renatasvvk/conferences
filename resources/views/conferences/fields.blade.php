@@ -17,7 +17,7 @@
 <div class="row">
     <div class="col-sm-6 mb-3">
         <label class="form-label" for="date">{{ __('app.date') }}</label>
-        <input class="form-control flatpickr @error('date') is-invalid @enderror" id="date" name="date" type="text" placeholder="YYYY-MM-DD" value="{{ old('date', $conference['date'] ?? '') }}" required>
+        <input class="form-control flatpickr @error('date') is-invalid @enderror" id="date" name="date" type="text" placeholder="{{ __('app.date_placeholder') }}" value="{{ old('date', $conference['date'] ?? '') }}" required>
         @error('date') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
     <div class="col-sm-6 mb-3">

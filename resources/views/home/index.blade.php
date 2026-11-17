@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', __('app.home'))
 @section('content')
+    <p class="small text-secondary">{{ __('app.demo_notice') }}</p>
     <div class="card mb-4">
         <div class="card-body">
             <h2 class="h5">{{ __('app.student') }}</h2>

@@ -16,7 +16,6 @@
     </div>
     @if ($section === 'client')
         <h2 class="h5">{{ __('app.registration') }}</h2>
-        <p>{{ __('app.registration_hint', ['name' => $client['first_name'].' '.$client['last_name']]) }}</p>
         <form class="mb-4" method="POST" action="{{ route('client.conferences.register', $conference['id']) }}">
             @csrf
             <button class="btn btn-primary" type="submit">{{ __('app.register') }}</button>
