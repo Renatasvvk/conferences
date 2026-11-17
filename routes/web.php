@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\ConferenceController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,10 @@ Route::prefix('employee')->name('employee.')->group(function () {
 });
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->whereNumber('id')->name('users.edit');
+    Route::put('/users/{id}', [UserController::class, 'update'])->whereNumber('id')->name('users.update');
+
     Route::get('/conferences', [ConferenceController::class, 'index'])->name('conferences.index');
     Route::get('/conferences/create', [ConferenceController::class, 'create'])->name('conferences.create');
     Route::post('/conferences', [ConferenceController::class, 'store'])->name('conferences.store');
