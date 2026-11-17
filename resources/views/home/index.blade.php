@@ -10,10 +10,10 @@
     </div>
     <h2 class="h5">{{ __('app.subsystems') }}</h2>
     <div class="list-group">
-        <a class="list-group-item list-group-item-action" href="{{ url('/client/conferences') }}">
+        <a class="list-group-item list-group-item-action" href="{{ route('client.conferences.index') }}">
             <strong>{{ __('app.client') }}</strong> — {{ __('app.client_description') }}
         </a>
-        <a class="list-group-item list-group-item-action" href="{{ url('/employee/conferences') }}">
+        <a class="list-group-item list-group-item-action" href="{{ route('employee.conferences.index') }}">
             <strong>{{ __('app.employee') }}</strong> — {{ __('app.employee_description') }}
         </a>
         <a class="list-group-item list-group-item-action" href="{{ route('admin.home') }}">
