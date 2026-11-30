@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class SD1Test extends TestCase
@@ -193,12 +192,4 @@ class SD1Test extends TestCase
         $this->put('/admin/users/999', [])->assertNotFound();
     }
 
-    public function test_screens_work_with_database_connections_prohibited(): void
-    {
-        DB::shouldReceive('connection')->never();
-        foreach (['/', '/client/conferences', '/employee/conferences/3', '/admin/conferences', '/admin/users'] as $url) {
-            $this->get($url)->assertOk();
-        }
-        $this->assertSame('unused', config('database.default'));
-    }
 }

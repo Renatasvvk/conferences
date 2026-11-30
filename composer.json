@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "renatas/conferences",
     "type": "project",
-    "description": "SD1 conference registration and management course project.",
+    "description": "Conference registration and management course project.",
     "keywords": [
         "laravel",
         "framework"
@@ -13,6 +13,8 @@
         "laravel/framework": "^12.0"
     },
     "require-dev": {
+        "fakerphp/faker": "^1.24",
+        "laravel/tinker": "^3.2",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "phpunit/phpunit": "^11.5.50"
