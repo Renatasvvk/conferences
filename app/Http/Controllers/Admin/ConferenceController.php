@@ -34,10 +34,10 @@ class ConferenceController extends Controller
 
     public function store(ConferenceRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        Conference::create($request->validated());
 
         return redirect()->route('admin.conferences.index')
-            ->with('status', __('app.create_processed', ['name' => $data['name']]));
+            ->with('status', __('app.conference_created'));
     }
 
     public function edit(int $id): View
@@ -47,21 +47,22 @@ class ConferenceController extends Controller
 
     public function update(ConferenceRequest $request, int $id): RedirectResponse
     {
-        Conference::findOrFail($id);
-        $data = $request->validated();
+        $conference = Conference::findOrFail($id);
+        $conference->update($request->validated());
 
         return redirect()->route('admin.conferences.index')
-            ->with('status', __('app.update_processed', ['name' => $data['name']]));
+            ->with('status', __('app.conference_updated'));
     }
 
     public function destroy(int $id): RedirectResponse
     {
-        $conference = Conference::findOrFail($id);
-        if ($conference->isPast()) {
+        if (Conference::upcoming()->whereKey($id)->delete() === 0) {
+            Conference::findOrFail($id);
+
             return redirect()->route('admin.conferences.index')->with('error', __('app.past_delete'));
         }
 
         return redirect()->route('admin.conferences.index')
-            ->with('status', __('app.delete_processed', ['name' => $conference->name]));
+            ->with('status', __('app.conference_deleted'));
     }
 }

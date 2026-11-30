@@ -8,7 +8,6 @@ class ConferenceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // SD1 has no authentication. Role checks belong to SD2.
         return true;
     }
 

@@ -127,6 +127,7 @@ class SD1Test extends TestCase
         $data['time'] = '25:00';
         $data['name'] = ['unexpected array'];
         $this->post('/admin/conferences', $data)->assertSessionHasErrors(['date', 'time', 'name']);
+        $this->assertDatabaseCount('conferences', 3);
     }
 
     public function test_invalid_submission_preserves_and_escapes_input(): void
@@ -142,20 +143,22 @@ class SD1Test extends TestCase
             ->assertSee('Test Lecturer');
     }
 
-    public function test_valid_create_is_acknowledged_without_persistence(): void
+    public function test_valid_create_persists_conference_and_shows_it_in_the_list(): void
     {
         $this->post('/admin/conferences', $this->conferenceData())
             ->assertRedirect(route('admin.conferences.index'))->assertSessionHasNoErrors()
-            ->assertSessionHas('status', __('app.create_processed', ['name' => 'Test conference']));
-        $this->get('/admin/conferences')->assertOk()->assertViewHas('conferences', fn ($items) => count($items) === 3);
+            ->assertSessionHas('status', __('app.conference_created'));
+        $this->assertDatabaseHas('conferences', $this->conferenceData());
+        $this->get('/admin/conferences')->assertOk()->assertSee('Test conference');
     }
 
-    public function test_valid_update_is_acknowledged_without_changing_sample(): void
+    public function test_valid_update_persists_and_prefills_the_updated_values(): void
     {
         $this->put('/admin/conferences/1', $this->conferenceData())
             ->assertRedirect(route('admin.conferences.index'))->assertSessionHasNoErrors()
-            ->assertSessionHas('status', __('app.update_processed', ['name' => 'Test conference']));
-        $this->get('/admin/conferences/1/edit')->assertSee('value="Svetainių kūrimo pagrindai"', false);
+            ->assertSessionHas('status', __('app.conference_updated'));
+        $this->assertDatabaseHas('conferences', ['id' => 1, ...$this->conferenceData()]);
+        $this->get('/admin/conferences/1/edit')->assertSee('value="Test conference"', false);
     }
 
     public function test_direct_delete_for_past_conference_is_blocked_on_server(): void
@@ -165,11 +168,15 @@ class SD1Test extends TestCase
         $this->get('/admin/conferences/3')->assertOk()->assertSee('PHP įvadas');
     }
 
-    public function test_future_delete_is_simulated_without_removing_sample(): void
+    public function test_future_delete_removes_conference_and_registrations_but_keeps_users(): void
     {
         $this->delete('/admin/conferences/1')->assertRedirect(route('admin.conferences.index'))
-            ->assertSessionHas('status', __('app.delete_processed', ['name' => 'Svetainių kūrimo pagrindai']));
-        $this->get('/admin/conferences/1')->assertOk();
+            ->assertSessionHas('status', __('app.conference_deleted'));
+        $this->get('/admin/conferences/1')->assertNotFound();
+        $this->assertDatabaseMissing('conferences', ['id' => 1]);
+        $this->assertDatabaseMissing('users_conferences', ['conference_id' => 1]);
+        $this->assertDatabaseHas('users_conferences', ['conference_id' => 3, 'user_id' => 2]);
+        $this->assertDatabaseHas('users', ['email' => 'jonas@example.test']);
     }
 
     public function test_user_screens_and_prefilled_edit_form(): void
