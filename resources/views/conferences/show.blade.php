@@ -16,10 +16,14 @@
     </div>
     @if ($section === 'client')
         <h2 class="h5">{{ __('app.registration') }}</h2>
-        <form class="mb-4" method="POST" action="{{ route('client.conferences.register', $conference->id) }}">
-            @csrf
-            <button class="btn btn-primary" type="submit">{{ __('app.register') }}</button>
-        </form>
+        @if ($isRegistered)
+            <p class="text-success">{{ __('app.already_registered') }}</p>
+        @else
+            <form class="mb-4" method="POST" action="{{ route('client.conferences.register', $conference->id) }}">
+                @csrf
+                <button class="btn btn-primary" type="submit">{{ __('app.register') }}</button>
+            </form>
+        @endif
     @elseif ($section === 'employee')
         <h2 class="h5">{{ __('app.participants') }}</h2>
         <div class="table-responsive">

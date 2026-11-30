@@ -11,9 +11,17 @@
     <div class="container d-flex flex-wrap gap-2">
         <a class="navbar-brand" href="{{ route('home') }}">{{ __('app.site_name') }}</a>
         <div class="d-flex flex-wrap gap-3">
-            <a href="{{ route('client.conferences.index') }}">{{ __('app.client') }}</a>
-            <a href="{{ route('employee.conferences.index') }}">{{ __('app.employee') }}</a>
-            <a href="{{ route('admin.home') }}">{{ __('app.administrator') }}</a>
+            @auth
+                @if (auth()->user()->hasRole('client'))
+                    <a href="{{ route('client.conferences.index') }}">{{ __('app.client') }}</a>
+                @endif
+                @if (auth()->user()->hasRole('employee'))
+                    <a href="{{ route('employee.conferences.index') }}">{{ __('app.employee') }}</a>
+                @endif
+                @if (auth()->user()->hasRole('administrator'))
+                    <a href="{{ route('admin.home') }}">{{ __('app.administrator') }}</a>
+                @endif
+            @endauth
         </div>
         <div class="d-flex align-items-center gap-2">
             @auth

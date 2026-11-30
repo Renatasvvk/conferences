@@ -40,6 +40,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class, 'users_roles', 'user_id', 'role_id');
     }
 
+    public function hasRole(string $name): bool
+    {
+        return $this->roles->contains('name', $name);
+    }
+
     public function conferences(): BelongsToMany
     {
         return $this->belongsToMany(Conference::class, 'users_conferences', 'user_id', 'conference_id');

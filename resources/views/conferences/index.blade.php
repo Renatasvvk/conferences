@@ -26,10 +26,14 @@
                         <div class="d-flex flex-wrap gap-2">
                             <a class="btn btn-outline-primary btn-sm" href="{{ route($section.'.conferences.show', $conference->id) }}">{{ __('app.show') }}</a>
                             @if ($section === 'client')
-                                <form method="POST" action="{{ route('client.conferences.register', $conference->id) }}">
-                                    @csrf
-                                    <button class="btn btn-primary btn-sm" type="submit">{{ __('app.register') }}</button>
-                                </form>
+                                @if ($conference->is_registered)
+                                    <span class="small text-success">{{ __('app.already_registered') }}</span>
+                                @else
+                                    <form method="POST" action="{{ route('client.conferences.register', $conference->id) }}">
+                                        @csrf
+                                        <button class="btn btn-primary btn-sm" type="submit">{{ __('app.register') }}</button>
+                                    </form>
+                                @endif
                             @elseif ($section === 'admin')
                                 <a class="btn btn-outline-secondary btn-sm" href="{{ route('admin.conferences.edit', $conference->id) }}">{{ __('app.edit') }}</a>
                                 <form method="POST" action="{{ route('admin.conferences.destroy', $conference->id) }}">
