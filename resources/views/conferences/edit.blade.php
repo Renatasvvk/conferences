@@ -2,7 +2,7 @@
 @section('title', __('app.edit_conference'))
 @section('content')
     @include('shared.errors')
-    <form class="card card-body" method="POST" action="{{ route('admin.conferences.update', $conference['id']) }}" novalidate>
+    <form class="card card-body" method="POST" action="{{ route('admin.conferences.update', $conference->id) }}" novalidate>
         @csrf
         @method('PUT')
         @include('conferences.fields')

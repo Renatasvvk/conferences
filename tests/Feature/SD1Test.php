@@ -2,14 +2,19 @@
 
 namespace Tests\Feature;
 
+use App\Models\Conference;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SD1Test extends TestCase
 {
+    use RefreshDatabase;
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->travelTo(now()->setDate(2026, 11, 17)->setTime(12, 0));
+        $this->seed();
     }
 
     private function conferenceData(): array
@@ -45,6 +50,18 @@ class SD1Test extends TestCase
         $this->get('/client/conferences/1')->assertOk()->assertSee('Studentų g. 10')
             ->assertSee(route('client.conferences.register', 1));
         $this->get('/client/conferences/3')->assertNotFound();
+    }
+
+    public function test_client_list_and_details_use_database_records_and_conference_time(): void
+    {
+        $started = Conference::factory()->create(['date' => now()->toDateString(), 'time' => '11:59']);
+        $upcoming = Conference::factory()->create(['date' => now()->toDateString(), 'time' => '12:00']);
+
+        $this->get('/client/conferences')->assertOk()->assertSee($upcoming->name)->assertDontSee($started->name);
+        $this->get(route('client.conferences.show', $upcoming->id))->assertOk()->assertSee($upcoming->description);
+        $this->get(route('client.conferences.show', $started->id))->assertNotFound();
+        $this->get('/employee/conferences')->assertOk()->assertSee($started->name);
+        $this->get('/admin/conferences')->assertOk()->assertSee($upcoming->name);
     }
 
     public function test_registration_is_processed_without_changing_participants(): void
