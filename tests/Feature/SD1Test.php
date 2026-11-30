@@ -196,12 +196,23 @@ class SD1Test extends TestCase
             ->assertSessionHasErrors('email');
     }
 
-    public function test_valid_user_update_is_simulated(): void
+    public function test_valid_user_update_is_persisted_after_reload(): void
     {
         $this->put('/admin/users/1', ['first_name' => 'Test', 'last_name' => 'User', 'email' => 'test@example.test'])
             ->assertRedirect(route('admin.users.index'))->assertSessionHasNoErrors()
-            ->assertSessionHas('status', __('app.user_update_processed'));
-        $this->get('/admin/users/1/edit')->assertSee('value="Renatas"', false);
+            ->assertSessionHas('status', __('app.user_updated'));
+        $this->assertDatabaseHas('users', ['id' => 1, 'first_name' => 'Test', 'last_name' => 'User', 'email' => 'test@example.test']);
+        $this->get('/admin/users/1/edit')->assertSee('value="Test"', false)->assertSee('value="test@example.test"', false);
+    }
+
+    public function test_user_can_keep_their_email_but_cannot_take_another_users_email(): void
+    {
+        $data = ['first_name' => 'Test', 'last_name' => 'User', 'email' => 'renatas@example.test'];
+        $this->put('/admin/users/1', $data)->assertSessionHasNoErrors();
+
+        $data['email'] = 'JONAS@example.test';
+        $this->put('/admin/users/1', $data)->assertSessionHasErrors('email');
+        $this->assertDatabaseHas('users', ['id' => 1, 'email' => 'renatas@example.test']);
     }
 
     public function test_unknown_or_malformed_ids_return_not_found(): void

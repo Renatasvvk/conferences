@@ -56,7 +56,7 @@ return [
     'email' => 'El. pašto adresas',
     'role' => 'Vaidmuo',
     'edit_user' => 'Naudotojo redagavimas',
-    'user_update_processed' => 'Naudotojo duomenys pateikti.',
+    'user_updated' => 'Naudotojo duomenys atnaujinti.',
     'not_found' => 'Puslapis arba įrašas nerastas.',
     'error_title' => 'Užklausos klaida',
     'request_error' => 'Užklausos nepavyko įvykdyti. Grįžkite į pagrindinį puslapį ir bandykite dar kartą.',

@@ -13,9 +13,13 @@
             <tbody>
             @foreach ($users as $user)
                 <tr>
-                    <td>{{ $user['first_name'] }}</td><td>{{ $user['last_name'] }}</td><td>{{ $user['email'] }}</td>
-                    <td>{{ __('app.'.$user['role']) }}</td>
-                    <td><a class="btn btn-outline-primary btn-sm" href="{{ route('admin.users.edit', $user['id']) }}">{{ __('app.edit') }}</a></td>
+                    <td>{{ $user->first_name }}</td><td>{{ $user->last_name }}</td><td>{{ $user->email }}</td>
+                    <td>
+                        @foreach ($user->roles as $role)
+                            {{ __('app.'.$role->name) }}{{ $loop->last ? '' : ', ' }}
+                        @endforeach
+                    </td>
+                    <td><a class="btn btn-outline-primary btn-sm" href="{{ route('admin.users.edit', $user->id) }}">{{ __('app.edit') }}</a></td>
                 </tr>
             @endforeach
             </tbody>

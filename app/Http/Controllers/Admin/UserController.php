@@ -3,31 +3,33 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UserRequest;
+use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class UserController extends Controller
 {
     public function index(): View
     {
-        return view('admin.users.index', ['users' => $this->users]);
+        return view('admin.users.index', ['users' => User::with('roles')->orderBy('id')->get()]);
     }
 
-    public function edit(int $id): View
+    public function edit(User $user): View
     {
-        return view('admin.users.edit', ['user' => $this->findUser($id)]);
+        return view('admin.users.edit', ['user' => $user]);
     }
 
-    public function update(Request $request, int $id): RedirectResponse
+    public function update(UserRequest $request, User $user): RedirectResponse
     {
-        $this->findUser($id);
-        $request->validate([
-            'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255'],
-        ]);
+        try {
+            $user->update($request->validated());
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages(['email' => __('validation.unique')]);
+        }
 
-        return redirect()->route('admin.users.index')->with('status', __('app.user_update_processed'));
+        return redirect()->route('admin.users.index')->with('status', __('app.user_updated'));
     }
 }
