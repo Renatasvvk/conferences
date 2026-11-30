@@ -34,7 +34,7 @@ class SD1Test extends TestCase
         $this->get('/')->assertOk()->assertSee('Renatas Levdanskij')
             ->assertSee('PIT-22-I-NT')->assertSee(route('client.conferences.index'))
             ->assertSee(route('employee.conferences.index'))->assertSee(route('admin.home'))
-            ->assertSee('disabled', false)->assertSee('Logout');
+            ->assertSee(route('login'))->assertSee(route('register'));
     }
 
     public function test_admin_home_links_to_both_management_screens(): void

@@ -16,8 +16,16 @@
             <a href="{{ route('admin.home') }}">{{ __('app.administrator') }}</a>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <span>{{ config('student.first_name') }} {{ config('student.last_name') }}</span>
-            <button class="btn btn-outline-secondary btn-sm" type="button" disabled>{{ __('app.logout') }}</button>
+            @auth
+                <span>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="btn btn-outline-secondary btn-sm" type="submit">{{ __('app.logout') }}</button>
+                </form>
+            @else
+                <a class="btn btn-outline-primary btn-sm" href="{{ route('login') }}">{{ __('app.login') }}</a>
+                <a class="btn btn-primary btn-sm" href="{{ route('register') }}">{{ __('app.create_account') }}</a>
+            @endauth
         </div>
     </div>
 </nav>
