@@ -55,7 +55,7 @@ return [
     'conference_created' => 'Konferencija sukurta.',
     'conference_updated' => 'Konferencijos duomenys atnaujinti.',
     'conference_deleted' => 'Konferencija pašalinta.',
-    'save' => 'Pateikti duomenis',
+    'save' => 'Išsaugoti',
     'cancel' => 'Atšaukti',
     'required_hint' => 'Visi formos laukai privalomi.',
     'validation_heading' => 'Patikrinkite įvestus duomenis.',

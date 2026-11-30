@@ -33,7 +33,7 @@ class RegisteredUserController extends Controller
                 $user->roles()->attach($role->id);
 
                 return $user;
-            });
+            }, 3);
         } catch (UniqueConstraintViolationException) {
             throw ValidationException::withMessages(['email' => __('validation.unique')]);
         }

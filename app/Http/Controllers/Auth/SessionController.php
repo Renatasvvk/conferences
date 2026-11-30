@@ -22,7 +22,7 @@ class SessionController extends Controller
             'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['bail', 'required', 'string', 'regex:/\A[^\x00]{1,72}\z/'],
         ]);
-        $credentials['email'] = strtolower($credentials['email']);
+        $credentials['email'] = mb_strtolower($credentials['email']);
 
         if (! Auth::attempt($credentials)) {
             throw ValidationException::withMessages(['email' => __('app.login_failed')]);

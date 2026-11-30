@@ -122,8 +122,6 @@ class SD2Test extends TestCase
 
     public function test_direct_registration_for_past_conference_is_rejected(): void
     {
-        $this->asUser('renatas');
-
         $this->asUser('jonas');
         $past = Conference::factory()->create(['date' => now()->subDay()->toDateString()]);
         $this->post(route('client.conferences.register', $past->id))->assertRedirect(route('client.conferences.index'))
@@ -314,6 +312,7 @@ class SD2Test extends TestCase
             $this->get('/admin')->assertForbidden()->assertSee(__('app.access_denied'));
             $this->get('/admin/conferences/create')->assertForbidden();
             $this->get('/admin/users/1/edit')->assertForbidden();
+            $this->get('/admin/users/999/edit')->assertForbidden();
             $this->post('/admin/conferences', $this->conferenceData())->assertForbidden();
             $this->put('/admin/conferences/1', $this->conferenceData())->assertForbidden();
             $this->delete('/admin/conferences/1')->assertForbidden();
